@@ -1,0 +1,344 @@
+:root {
+  --color-primario: #D4AF37;      /* Dorado elegante */
+  --color-secundario: #C0C0C0;    /* Plateado metálico */
+  --color-fondo: #FFFFFF;         /* Fondo blanco */
+  --color-texto: #0D0D0D;         /* Negro profundo */
+  --color-footer: #0D0D0D;        /* Negro sólido */
+  --color-blanco: #FFFFFF;
+  --fuente-principal: "Poppins", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Tipografía y fondo base */
+body {
+  font-family: var(--fuente-principal);
+  color: var(--color-texto);
+  background-color: var(--color-fondo);
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  display: grid;
+  grid-template-areas:
+    "header"
+    "acerca-de"
+    "como-ayudar"
+    "testimonios"
+    "galeria"
+    "suscripcion"
+    "footer";
+  grid-template-columns: 1fr;
+}
+
+/* Áreas semánticas */
+header { grid-area: header; }
+#acerca-de { grid-area: acerca-de; }
+#como-ayudar { grid-area: como-ayudar; }
+#testimonios { grid-area: testimonios; }
+#galeria { grid-area: galeria; }
+#suscripcion { grid-area: suscripcion; }
+footer { grid-area: footer; }
+
+/* NAVBAR */
+.navbar {
+  background-color: #0D0D0D; /* Negro elegante */
+  color: #fff;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  border-bottom: 3px solid var(--color-primario); /* Línea dorada */
+}
+
+.nav-info {
+  display: flex;
+  gap: 25px;
+  flex-wrap: wrap;
+  justify-content: center;
+  font-size: 0.95rem;
+  opacity: 0.9;
+}
+
+.nav-menu {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  gap: 30px;
+}
+
+.nav-menu li a {
+  color: var(--color-blanco);
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+
+.nav-menu li a:hover {
+  color: var(--color-primario); /* Dorado */
+}
+
+/* Responsive navbar */
+@media (max-width: 768px) {
+  .nav-info {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .nav-menu {
+    flex-direction: column;
+    gap: 12px;
+  }
+}
+
+/* HERO */
+.hero {
+  background: linear-gradient(135deg, #0D0D0D, #2B2B2B); /* Negro metálico */
+  color: var(--color-blanco);
+  text-align: center;
+  padding: 60px 20px;
+  border-bottom: 4px solid var(--color-primario); /* Dorado */
+}
+
+.hero h1 {
+  font-size: 2.8rem;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--color-primario); /* Dorado */
+}
+
+.hero p {
+  font-size: 1.2rem;
+  opacity: 0.85;
+}
+
+/* Secciones generales */
+section {
+  padding: 60px 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Títulos decorativos */
+section h2 {
+  font-size: 2rem;
+  margin-bottom: 20px;
+  position: relative;
+  color: var(--color-primario); /* Dorado */
+}
+
+section h2::after {
+  content: "";
+  width: 60px;
+  height: 4px;
+  background-color: var(--color-primario);
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* Acerca de */
+#acerca-de {
+  background-color: var(--color-blanco);
+}
+
+.destaca-lista {
+  max-width: 1000px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+  margin-top: 30px;
+}
+
+.destaca-item {
+  background-color: var(--color-blanco);
+  padding: 20px;
+  border-radius: 8px;
+  border: 1px solid var(--color-secundario); /* Plateado */
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  text-align: center;
+}
+
+.destaca-item h3 {
+  color: var(--color-primario); /* Dorado */
+  margin-bottom: 10px;
+  font-size: 1.3rem;
+}
+
+.destaca-item p {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+  .destaca-lista {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Cómo ayudar */
+#como-ayudar {
+  background-color: #F5F5F5; /* Gris acero claro */
+}
+
+#como-ayudar h2 {
+  color: var(--color-primario);
+}
+
+/* Testimonios */
+#testimonios {
+  background-color: var(--color-blanco);
+}
+
+#testimonios article {
+  background-color: #F5F5F5;
+  padding: 20px;
+  margin: 15px 0;
+  border-radius: 8px;
+  border-left: 4px solid var(--color-primario); /* Dorado */
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  text-align: center;
+}
+
+/* Footer */
+footer {
+  background-color: var(--color-footer);
+  color: var(--color-blanco);
+  font-size: 1rem;
+  padding: 30px 20px;
+  text-align: center;
+  border-top: 3px solid var(--color-primario); /* Dorado */
+}
+
+footer p {
+  margin: 0;
+  opacity: 0.8;
+}
+
+/* Responsividad general */
+@media (max-width: 768px) {
+  header h1 {
+    font-size: 2rem;
+  }
+  nav .nav-menu , .nav-info {
+    flex-direction: row;
+    gap: 15px;
+  }
+  .hero h1 {
+    font-size: 2rem;
+  }
+}
+
+/* ------------------------------------------------------ */
+/* 🔥 MENÚ HAMBURGUESA RESPONSIVE */
+/* ------------------------------------------------------ */
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  gap: 6px;
+}
+
+.hamburger span {
+  width: 28px;
+  height: 3px;
+  background-color: var(--color-blanco);
+  transition: 0.3s ease;
+}
+
+/* Estado activo (animación X) */
+.hamburger.active span:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+
+.hamburger.active span:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger.active span:nth-child(3) {
+  transform: rotate(-45deg) translate(6px, -6px);
+}
+
+/* Ocultar menú en móviles */
+@media (max-width: 768px) {
+  .nav-menu {
+    display: none;
+    flex-direction: column;
+    gap: 15px;
+    background-color: #0D0D0D;
+    width: 100%;
+    padding: 20px 0;
+    border-top: 2px solid var(--color-primario);
+  }
+
+  .nav-menu.show {
+    display: flex;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+}
+
+/* ------------------------------------------------------ */
+/* 🟦 ORGANIZACIÓN Y DISTRIBUCIÓN DE CLIENTES */
+/* ------------------------------------------------------ */
+
+.clientes-lista {
+  max-width: 1000px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 3 columnas como en tu boceto */
+  gap: 25px;
+  margin-top: 30px;
+  justify-items: center; /* Centra cada tarjeta */
+}
+
+.cliente-item {
+  background-color: var(--color-blanco);
+  padding: 25px;
+  width: 100%;
+  max-width: 260px; /* Tamaño uniforme de cada tarjeta */
+  border-radius: 10px;
+  border: 1px solid var(--color-secundario);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  text-align: center;
+}
+
+.cliente-item img {
+  width: 300px !important;
+  height: 300px !important;
+  object-fit: cover;
+  background-color: #F5F5F5;
+  border: 1px solid var(--color-secundario);
+  border-radius: 8px;
+  padding: 10px;
+  margin-bottom: 15px;
+}
+
+
+/* Título debajo del logo */
+.cliente-item h3 {
+  color: var(--color-primario);
+  font-size: 1rem;
+  margin: 0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .clientes-lista {
+    grid-template-columns: 1fr; /* Una columna en móvil */
+  }
+}
